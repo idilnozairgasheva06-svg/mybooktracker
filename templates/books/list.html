@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Books</title>
+</head>
+<body>
+    <div class='container'>
+        <h1>My Book Tracker</h1>
+    </div>
+    <table>
+        {% if books %}
+        <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Status</th>
+            <th>Rating</th>
+            <th>Updated_at</th>
+        </tr>
+        {% endif %}
+        {% for b in books %}
+            <tr>
+                <td>{{b.pk}} </td>
+                <td>{{b.title}}</td>
+                <td>{{b.author}}</td>
+                <td>{{b.status}}</td>
+                <td>{{b.rating}}</td>
+                <td>{{b.updated_at}}</td>
+                {% comment %} <td><a href="{% url "product_update" p.id %}">Update</a></td>
+                <td><a href="{% url "product_delete" p.id %}">Delete</a></td> {% endcomment %}
+            </tr>
+        {% empty %}
+            <p>Not products yet</p>
+        {% endfor %}
+    </table>
+    <a href="{% url "create_book" %}">Add book</a>
+</body>
+</html>
